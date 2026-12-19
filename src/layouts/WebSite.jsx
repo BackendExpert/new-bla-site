@@ -1,49 +1,49 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import Nav from '../components/navs/Nav'
+import Footer from '../components/footers/Footer'
 import { Outlet } from 'react-router-dom'
-import NavBar from '../components/core/NavBar'
-import Footer from '../components/core/Footer'
 
-const WebSite = () => {
-        const navmenu = [
-        {
-            id: 1,
-            name: "Eco System",
-            link: "#"
-        },
-        {
-            id: 2,
-            name: "Dev Tools",
-            link: "#"
-        },
-        {
-            id: 3,
-            name: "Products",
-            link: "#"
-        },
-        {
-            id: 4,
-            name: "Docs",
-            link: "#"
-        },
-        {
-            id: 5,
-            name: "About",
-            link: "#"
-        },
-    ]
+const Website = () => {
+    const [showNav, setShowNav] = useState(true)
+
+    useEffect(() => {
+        let lastScrollY = window.scrollY
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY
+
+            if (currentScrollY < 80) {
+                setShowNav(true)
+            } else if (currentScrollY < lastScrollY) {
+                setShowNav(true)
+            } else {
+                setShowNav(false)
+            }
+
+            lastScrollY = currentScrollY
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true })
+
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [])
+
     return (
-        <div className="min-h-screen flex flex-col text-white antialiased bg-gradient-to-br from-zinc-950 via-neutral-900 to-zinc-950">
-            <div className="">
-                <NavBar />
+        <div>
+            <div
+                className={`fixed left-0 top-0 z-50 w-full transition-transform duration-300 ${showNav ? 'translate-y-0' : '-translate-y-full'
+                    }`}
+            >
+                <Nav />
             </div>
-            <div className="min-h-screen mt-5">
+
+            <main className="pt-16">
                 <Outlet />
-            </div>  
-            <div className="">
-                <Footer />
-            </div>
+            </main>
+
+            <Footer />
         </div>
     )
 }
 
-export default WebSite
+export default Website

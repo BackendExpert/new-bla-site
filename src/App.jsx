@@ -1,5 +1,5 @@
 import React from 'react'
-import AppRoute from './routes'
+import AppRoute from './router'
 
 const App = () => {
     return (
